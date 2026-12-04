@@ -2,7 +2,7 @@
 
 <p align="right"><a href="hardware-workflow.en.md#page-top"><img src="../../assets/readme/nav-en.svg" alt="English" width="96" height="30"></a></p>
 
-# DSP·RTL·FPGA·RFSoC | 알고리즘이 보드에서 동작하기까지
+# DSP 설계부터 FPGA 검증까지
 
 [← 용어 안내](../glossary.md#page-top) · [연구 이력](../profile.md#page-top) · [홈](https://github.com/yunjuhyeong0916-glitch/jhyun#page-top)
 
@@ -27,6 +27,14 @@
 ## FPGA·RFSoC: 설계한 회로를 실제 장치에 구현합니다
 
 **FPGA**(Field-Programmable Gate Array)는 내부 논리와 연결을 설정해 디지털 회로를 구현할 수 있는 장치입니다. **RFSoC**는 프로세서·FPGA 논리와 고속 **ADC·DAC**를 한 장치에 통합합니다. DAC는 디지털 샘플을 아날로그 신호로, ADC는 아날로그 신호를 디지털 샘플로 바꿉니다. [AMD Zynq UltraScale+ RFSoC](https://www.amd.com/en/products/adaptive-socs-and-fpgas/soc/zynq-ultrascale-plus-rfsoc.html)
+
+<a id="term-lut"></a>
+
+## LUT와 FF로 읽는 FPGA 자원 사용량
+
+<strong>LUT(Look-Up Table)</strong>는 입력 조합마다 출력값을 정해 두는 논리 블록입니다. 예를 들어 입력 두 개가 모두 1일 때만 1을 출력하도록 설정하면 AND 회로가 됩니다. <strong>FF(Flip-Flop)</strong>는 클록에 맞춰 1비트를 저장합니다.
+
+PAM4 검출기 설계를 바꾸면서 계산에 쓰이는 LUT는 **35.7%**, 값을 저장하는 FF는 **22.5%** 줄었습니다. [검출기와 전체 송수신기의 자원 비교](../../projects/zcu208-pam4-dsp-portfolio/docs/validation.md#detector-resources)
 
 <a id="term-ps-pl"></a>
 

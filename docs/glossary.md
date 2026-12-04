@@ -2,7 +2,7 @@
 
 <p align="right"><a href="glossary.en.md#page-top"><img src="../assets/readme/nav-en.svg" alt="English" width="96" height="30"></a></p>
 
-# 용어 안내 | 고속 인터페이스·DSP 연구
+# 용어 안내
 
 <!-- page-navigation:top -->
 <p>
@@ -13,7 +13,15 @@
 
 [연구 이력](profile.md#page-top) · [대표 프로젝트](../projects/zcu208-pam4-dsp-portfolio/README.md#page-top)
 
-처음이라면 **[PAM 신호](concepts/pam-signaling.md#page-top) → [ISI·등화](concepts/equalization.md#page-top) → [MLSD](concepts/mlsd.md#page-top)** 순서로 읽어 보세요. 신호 표현부터 수신 판정까지 이어집니다. 구현 과정은 [RTL·FPGA](concepts/hardware-workflow.md#page-top), 결과 해석은 [Eye·BER·Shmoo](concepts/measurements.md#page-top)에서 볼 수 있습니다.
+## 검출기 LUT 35.7% 절감
+
+PAM4 수신기의 검출기는 수신 신호에서 원래 데이터를 찾는 회로입니다. [검출기만 비교했을 때](../projects/zcu208-pam4-dsp-portfolio/docs/validation.md#detector-resources) 필요한 논리 자원이 **LUT 25만 8천 개에서 16만 6천 개로** 줄었습니다.
+
+| 용어 | 이 연구에서의 역할 |
+|---|---|
+| [LUT](concepts/hardware-workflow.md#term-lut) | FPGA에서 입력에 따라 출력을 정하는 작은 논리 블록 |
+| [RS-ACS](concepts/mlsd.md#term-research) | 심볼을 하나씩 처리하며 후보별 누적 오차를 갱신하는 비교 기준 검출기 |
+| [DS-SBM](concepts/mlsd.md#term-research) | 유력한 후보를 남기고 여러 구간의 오차를 병렬로 계산하는 제안 검출기 |
 
 ## 주제별로 읽기
 
@@ -25,7 +33,6 @@
 - **[Eye·BER·Shmoo](concepts/measurements.md#page-top):** 파형·비트 오류·동작 마진을 읽는 방법
 
 ## 짧게 찾아보기
-
 
 | 용어 | 이 저장소에서의 의미 |
 |---|---|
@@ -62,7 +69,6 @@
 |---|---|
 | XSA / BSP / ELF | 하드웨어 전달 파일 / 해당 하드웨어의 소프트웨어 지원 구성 / CPU에서 실행할 프로그램 파일 |
 | FSBL / PMUFW | 초기 하드웨어 설정·다음 실행 파일 로딩을 담당하는 부트로더 / 플랫폼 관리 프로세서의 펌웨어 |
-| [DS-SBM](concepts/mlsd.md#term-research) | Dual-Survivor Segmented Branch Metric-Matrix. 상태별 두 survivor branch와 구간별 BM 행렬 결합을 사용하는 A-SSCC의 축소 상태 MLSD 구조 |
 | [DP-SMM](concepts/mlsd.md#term-research) | Dual-Path Segmented Metric-Matrix. 행렬 원소별 두 경로 후보와 상태별 두 경계 survivor를 유지하는 Journal 준비 연구의 축소 상태 MLSD 구조 |
 | [PR 목표](concepts/equalization.md#term-pr) | 검출기가 예상 수신 샘플을 계산할 때 사용하는 부분응답 계수. DS-SBM은 별도 PR FIR을 두고, DP-SMM은 예상 샘플 계산에 반영 |
 | [BM / PM](concepts/mlsd.md#term-metrics) | 후보 전이의 비용인 branch metric / 경로를 따라 누적한 비용인 path metric |

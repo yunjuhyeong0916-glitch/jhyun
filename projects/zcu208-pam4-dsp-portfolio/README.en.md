@@ -2,13 +2,17 @@
 
 <p align="right"><a href="README.md#page-top"><img src="../../assets/readme/nav-ko.svg" alt="한국어" width="96" height="30"></a></p>
 
-# 8 Gb/s PAM4 transceiver with a DS-SBM detector
+# 8&nbsp;Gb/s PAM4 transceiver
 
 [Home](https://github.com/yunjuhyeong0916-glitch/jhyun/blob/main/README.en.md#page-top) · [Detailed notes (Korean)](README.md#page-top)
 
-[IEEE A-SSCC 2026 · First author · Accepted](https://epapers2.org/asscc2026/ESR/paper_details.php?paper_id=1351) · [Architecture](docs/architecture.en.md#page-top) · [Results](#asscc-result) · [Vitis bring-up](docs/vitis-bringup.en.md#page-top) · [Automation](#board-control-and-automation)
+[IEEE A-SSCC 2026](https://epapers2.org/asscc2026/ESR/paper_details.php?paper_id=1351) · **First author** · Accepted for oral presentation
 
-I designed the TX/RX filters and DS-SBM detector in RTL and integrated them on a ZCU208 RFSoC. The detector processes **32 symbols per clock** and uses [35.7% fewer LUTs and 22.5% fewer FFs](docs/validation.en.md#detector-resources) than the RS-ACS baseline.
+I designed the transmit and receive filters and the [DS-SBM detector](../../docs/concepts/mlsd.en.md#term-research) in RTL and integrated them on a ZCU208 RFSoC. The detector recovers data from the received signal by processing **32 symbols per clock** in parallel groups.
+
+The baseline detector, RS-ACS, updates the accumulated error one symbol at a time. Comparing the detectors alone, DS-SBM used **35.7% fewer logic blocks (LUTs)** and **22.5% fewer storage elements (FFs)**. [How to read FPGA resource counts](../../docs/concepts/hardware-workflow.en.md#term-lut)
+
+[Architecture](docs/architecture.en.md#page-top) · [Results](#asscc-result) · [Vitis bring-up](docs/vitis-bringup.en.md#page-top) · [Automation](#board-control-and-automation)
 
 <a id="asscc-top-architecture"></a>
 

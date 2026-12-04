@@ -2,7 +2,7 @@
 
 <p align="right"><a href="hardware-workflow.md#page-top"><img src="../../assets/readme/nav-ko.svg" alt="한국어" width="87" height="30"></a></p>
 
-# DSP, RTL, FPGA and RFSoC | From algorithm to board evaluation
+# From DSP design to FPGA testing
 
 [← Term guide](../glossary.en.md#page-top) · [CV](../profile.en.md#page-top) · [Home](../../README.en.md#page-top)
 
@@ -27,6 +27,14 @@ A register stores a value, and a clock provides the timing reference. **RTL** (R
 ## FPGA and RFSoC: implement the circuit
 
 An **FPGA** (Field-Programmable Gate Array) provides configurable logic and connections. An **RFSoC** integrates processor resources, programmable logic and high-speed **ADCs and DACs**. A DAC converts digital samples to an analog signal; an ADC converts an analog signal to samples. [AMD Zynq UltraScale+ RFSoC](https://www.amd.com/en/products/adaptive-socs-and-fpgas/soc/zynq-ultrascale-plus-rfsoc.html)
+
+<a id="term-lut"></a>
+
+## Reading FPGA resource counts
+
+A **look-up table (LUT)** stores an output for each combination of inputs. For example, it can implement an AND gate by returning 1 only when both inputs are 1. A **flip-flop (FF)** stores one bit on a clock edge.
+
+The new PAM4 detector used **35.7% fewer LUTs** for logic and **22.5% fewer FFs** for storage than the baseline detector. [Detector and full transceiver resource counts](../../projects/zcu208-pam4-dsp-portfolio/docs/validation.en.md#detector-resources)
 
 <a id="term-ps-pl"></a>
 

@@ -2,7 +2,7 @@
 
 <p align="right"><a href="mlsd.en.md#page-top"><img src="../../assets/readme/nav-en.svg" alt="English" width="96" height="30"></a></p>
 
-# MLSD | 연속된 신호에서 송신 데이터 찾기
+# MLSD로 송신 데이터 찾기
 
 [← 용어 안내](../glossary.md#page-top) · [연구 이력](../profile.md#page-top) · [홈](https://github.com/yunjuhyeong0916-glitch/jhyun#page-top)
 
@@ -37,7 +37,14 @@
 
 ## 3. 실제 PAM4 연구에서는 어떻게 사용하나요?
 
-[PAM4](pam-signaling.md#term-pam4)는 네 레벨을 사용하므로 후보가 더 많아집니다. 하드웨어에서는 **계산량을 줄이면서 어떤 후보를 다음 비교에 남길지**를 함께 설계합니다. 이 포트폴리오의 DS-SBM과 후속 DP-SMM 연구가 다루는 문제입니다.
+[PAM4](pam-signaling.md#term-pam4)에서는 심볼 하나가 네 가지 값을 가질 수 있습니다. 이전 두 심볼의 조합을 모두 구분하면 16가지 경우가 생깁니다. 검출기는 이런 이력을 **상태**로 구분해 다음에 도착할 신호를 예측합니다.
+
+두 검출기는 후보가 실제 수신값과 얼마나 잘 맞는지 계산하는 순서가 다릅니다.
+
+- **RS-ACS**는 비교 기준으로 사용한 검출기입니다. 심볼마다 직전까지의 누적 오차에 새 오차를 더하고, 후보들을 비교해 다음 단계로 넘길 경로를 고릅니다.
+- **DS-SBM**은 이 연구에서 제안한 검출기입니다. 상태 수를 4개로 줄이고 각 상태에서 유력한 분기 두 개를 남깁니다. 32개 심볼을 네 개씩 나눠 여덟 구간을 동시에 계산한 뒤, 구간 사이를 잇는 경로의 누적 오차를 비교합니다.
+
+이렇게 구현한 DS-SBM 검출기는 RS-ACS보다 [FPGA 논리 블록(LUT)](hardware-workflow.md#term-lut)을 35.7% 적게 사용했습니다. [검출기 자원 비교](../../projects/zcu208-pam4-dsp-portfolio/docs/validation.md#detector-resources)
 
 [A-SSCC 수신 구조](../../projects/zcu208-pam4-dsp-portfolio/docs/architecture.md#page-top) · [RFSoC 측정·BER 결과](../../projects/zcu208-pam4-dsp-portfolio/docs/validation.md#isi-보드를-통한-rfsoc-측정) · [BER 읽는 방법](measurements.md#term-ber)
 
@@ -53,9 +60,9 @@
 - **Path metric(PM):** 경로를 따라 누적한 비용.
 - **Survivor:** 비교 후 다음 계산에 남기는 후보 경로 또는 분기 정보.
 
-PAM4에서 이전 두 심볼의 모든 조합을 상태로 두면 `4 × 4 = 16`개가 필요합니다. **RS-MLSD**(Reduced-State MLSD)는 상태를 줄여 하드웨어 비용을 낮추는 방향입니다. [상태 수와 알고리즘](https://www.mathworks.com/help/comm/ref/comm.mlseequalizer-system-object.html)
+**RS-MLSD**(Reduced-State MLSD)는 이전 심볼 이력을 더 적은 수의 상태로 표현해 하드웨어 비용을 줄이는 방식입니다. [상태 수와 알고리즘](https://www.mathworks.com/help/comm/ref/comm.mlseequalizer-system-object.html)
 
-**DS-SBM**은 상태별 두 survivor branch와 구간별 비용 행렬의 결합을 사용합니다. [A-SSCC 설계 판단](../../projects/zcu208-pam4-dsp-portfolio/docs/design-decisions.md#page-top)
+**DS-SBM**(Dual-Survivor Segmented Branch Metric-Matrix)은 각 구간의 시작·종료 상태를 잇는 경로 비용을 행렬로 나타내고, 이 행렬들을 단계적으로 결합합니다. [A-SSCC 설계 판단](../../projects/zcu208-pam4-dsp-portfolio/docs/design-decisions.md#page-top)
 
 **DP-SMM**은 같은 시작·종료 상태를 연결하는 행렬 원소에 두 경로 후보를 남기고, 실제 심볼 이력을 반영해 비용을 다시 평가하는 후속 구조입니다. [Journal 연구](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/projects/dp-smm-journal/README.md#page-top)
 

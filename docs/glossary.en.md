@@ -2,11 +2,19 @@
 
 <p align="right"><a href="glossary.md#page-top"><img src="../assets/readme/nav-ko.svg" alt="한국어" width="87" height="30"></a></p>
 
-# Term guide | High-speed interfaces and DSP
+# Term guide
 
 [Documents](README.en.md#page-top) · [CV](profile.en.md#page-top) · [Home](../README.en.md#page-top)
 
-Start with **[PAM signaling](concepts/pam-signaling.en.md#page-top) → [ISI and equalization](concepts/equalization.en.md#page-top) → [MLSD](concepts/mlsd.en.md#page-top)** to follow a signal from representation to detection. Continue with [RTL and FPGA](concepts/hardware-workflow.en.md#page-top) for implementation or [Eye, BER and Shmoo](concepts/measurements.en.md#page-top) for results.
+## How to read the 35.7% LUT reduction
+
+The detector recovers the transmitted data from the received PAM4 signal. [Comparing just the detectors](../projects/zcu208-pam4-dsp-portfolio/docs/validation.en.md#detector-resources), the new design uses **166,000 LUTs instead of 258,000**.
+
+| Term | Role in this comparison |
+|---|---|
+| [LUT](concepts/hardware-workflow.en.md#term-lut) | A small FPGA logic block that maps a combination of inputs to an output. |
+| [RS-ACS](concepts/mlsd.en.md#term-research) | The baseline detector updates the accumulated error for each candidate one symbol at a time. |
+| [DS-SBM](concepts/mlsd.en.md#term-research) | The proposed detector keeps promising candidates and computes errors for several segments in parallel. |
 
 ## Read by topic
 
@@ -54,7 +62,6 @@ Start with **[PAM signaling](concepts/pam-signaling.en.md#page-top) → [ISI and
 |---|---|
 | XSA / BSP / ELF | Hardware handoff file / board support software / processor executable. |
 | FSBL / PMUFW | First-stage boot loader / platform-management firmware. |
-| [DS-SBM](concepts/mlsd.en.md#term-research) | Dual-Survivor Segmented Branch Metric-Matrix; the A-SSCC reduced-state detector. |
 | [DP-SMM](concepts/mlsd.en.md#term-research) | Dual-Path Segmented Metric-Matrix; the follow-up detector retaining two paths per matrix element. |
 | [PR target](concepts/equalization.en.md#term-pr) | A partial-response target used to predict observations from candidate symbols. |
 | [BM / PM](concepts/mlsd.en.md#term-metrics) | Branch mismatch cost / accumulated path cost. |

@@ -2,7 +2,7 @@
 
 <p align="right"><a href="README.en.md#page-top"><img src="../../assets/readme/nav-en.svg" alt="English" width="96" height="30"></a></p>
 
-# 8 Gb/s PAM4 송수신기 · DS-SBM 검출기
+# 8&nbsp;Gb/s PAM4 송수신기
 
 <!-- page-navigation:top -->
 <p>
@@ -11,9 +11,13 @@
 </p>
 <!-- /page-navigation:top -->
 
-[IEEE A-SSCC 2026 · 제1저자 · 채택](https://epapers2.org/asscc2026/ESR/paper_details.php?paper_id=1351) · [설계 구조](docs/architecture.md#page-top) · [측정 결과](#asscc-result) · [Vitis 구동](docs/vitis-bringup.md#page-top) · [자동화](#ai-활용검증-자동화)
+[IEEE A-SSCC 2026](https://epapers2.org/asscc2026/ESR/paper_details.php?paper_id=1351) · **제1저자** · 구두&nbsp;발표&nbsp;채택
 
-TX·RX 필터와 DS-SBM 검출기를 RTL로 설계하고 ZCU208 RFSoC에 통합했습니다. **한 클록에 32심볼**을 처리하는 검출기는 RS-ACS 대비 [LUT를 35.7%, FF를 22.5% 적게 사용](docs/validation.md#detector-resources)했습니다.
+송수신 필터와 [DS-SBM 검출기](../../docs/concepts/mlsd.md#term-research)를 RTL로 설계하고 ZCU208 RFSoC에 통합했습니다. 검출기는 수신 신호를 여러 구간으로 나눠 **한 클록에 32심볼**을 병렬로 처리하며 데이터를 복원합니다.
+
+기존 검출기(RS-ACS)는 심볼마다 누적 오차를 갱신합니다. 검출기만 비교했을 때 DS-SBM은 [FPGA 논리 블록(LUT)과 저장 소자(FF)](../../docs/concepts/hardware-workflow.md#term-lut)를 각각 **35.7%**, **22.5%** 적게 사용했습니다.
+
+[설계 구조](docs/architecture.md#page-top) · [측정 결과](#asscc-result) · [Vitis 구동](docs/vitis-bringup.md#page-top) · [자동화](#ai-활용검증-자동화)
 
 <a id="asscc-top-architecture"></a>
 

@@ -11,62 +11,64 @@
 </p>
 <!-- /page-navigation:top -->
 
-[A-SSCC DSP 프로젝트](../projects/zcu208-pam4-dsp-portfolio/README.md#page-top) · [LPDDR·USB 인터페이스 연구](../projects/high-speed-interface-research/README.md#page-top)
-
-**논문 6편 · 제1저자 1편 · 공동 제1저자 4편 · 공동저자 1편**
+**논문 6편** · 제1저자 1편 · 공동 제1저자 4편 · 공동저자 1편
 
 ## DSP 기반 송수신기
 
-- **IEEE A-SSCC 2026 · 제1저자 · 채택**
+**[8 Gb/s PAM4 송수신기](../projects/zcu208-pam4-dsp-portfolio/README.md#page-top)**<br>
+IEEE A-SSCC 2026 · **제1저자 · 구두 발표 채택**<br>
+TX·RX 필터와 DS-SBM 검출기를 RTL로 설계하고 RFSoC 보드에서 검증했습니다. [설계 구조](../projects/zcu208-pam4-dsp-portfolio/docs/architecture.md#page-top) · [보드 측정과 FPGA 구현](../projects/zcu208-pam4-dsp-portfolio/docs/validation.md#page-top)
 
-  [An FPGA-Verified DAC/ADC-DSP-Based PAM4 Transceiver with Dual-Survivor Segmented Branch Metric-Matrix-Based Reduced-State MLSD](https://epapers2.org/asscc2026/ESR/paper_details.php?paper_id=1351)
-
-  **DSP 기반 송수신기·MLSD:** DS-SBM RS-MLSD 연구와 ZCU208 RFSoC 시스템 검증
+[An FPGA-Verified DAC/ADC-DSP-Based PAM4 Transceiver with Dual-Survivor Segmented Branch Metric-Matrix-Based Reduced-State MLSD](https://epapers2.org/asscc2026/ESR/paper_details.php?paper_id=1351)
 
 ## LPDDR 인터페이스
 
-- **IEEE A-SSCC 2026 · 공동저자 · 채택**
+**[14 Gb/s/pin Combo PHY](../projects/high-speed-interface-research/docs/lpddr-combo.md#page-top)**<br>
+IEEE A-SSCC 2026 · **공동저자 · 구두 발표 채택**<br>
+TX 9개 블록을 설계·검증하고 DQ TX를 Verilog로 모델링했습니다. 측정용 PCB를 설계하고 칩 측정에 참여했습니다.
 
-  [A 14-Gb/s/pin LPDDR4X/5/5X Backward-Compatible Combo Controller PHY with Pipelined Sub-LSB ZQ Calibration and Preamble-Aware Fast-Settling Phase Interpolator](https://epapers2.org/asscc2026/ESR/paper_details.php?paper_id=1141)
+[A 14-Gb/s/pin LPDDR4X/5/5X Backward-Compatible Combo Controller PHY with Pipelined Sub-LSB ZQ Calibration and Preamble-Aware Fast-Settling Phase Interpolator](https://epapers2.org/asscc2026/ESR/paper_details.php?paper_id=1141)
 
-  **LPDDR Combo PHY:** TX 회로 설계와 DQ TX 모델링, 14 Gb/s/pin 칩 측정 참여
+---
 
-- **ICEIC 2025 · 공동 제1저자**
+**[15.6 Gb/s 저전압 TX](../projects/high-speed-interface-research/docs/lpddr-tx-circuit-verification.md#page-top)**<br>
+ICEIC 2025 · **공동 제1저자**<br>
+28 nm 송신 회로를 설계하고 레이아웃 전후 시뮬레이션으로 동작을 검증했습니다.
 
-  [A 1.05-V/0.5-V 15.6-Gb/s NRZ Transmitter Achieving 0.76-pJ/bit Energy Efficiency for Low-Power Memory Interfaces](https://doi.org/10.1109/ICEIC64972.2025.10879746)
-
-  **LPDDR 저전압 TX:** 28-nm 저전압 TX 단독 시뮬레이션
+[A 1.05-V/0.5-V 15.6-Gb/s NRZ Transmitter Achieving 0.76-pJ/bit Energy Efficiency for Low-Power Memory Interfaces](https://doi.org/10.1109/ICEIC64972.2025.10879746)
 
 ## USB 인터페이스
 
-- **IEEE TVLSI 2026 · 공동 제1저자**
+**[32 Gb/s PAM-3 TX 칩](../projects/high-speed-interface-research/docs/usb4-pam3.md#page-top)**<br>
+IEEE TVLSI 2026 · **공동 제1저자**<br>
+11B7S 인코더와 스크램블러 RTL을 설계하고 차동 PAM-3 측정에 참여했습니다. [채널별 FFE 비교](../projects/high-speed-interface-research/docs/pam3-differential-measurement.md#pam3-ffe-result)
 
-  [A 0.0549-pJ/bit/pin/dB PAM-3 Transmitter With Reconfigurable 150-Preset Four-Tap FFE for Various Channel Environments](https://doi.org/10.1109/TVLSI.2026.3701343)
+[A 0.0549-pJ/bit/pin/dB PAM-3 Transmitter With Reconfigurable 150-Preset Four-Tap FFE for Various Channel Environments](https://doi.org/10.1109/TVLSI.2026.3701343)
 
-  **PAM-3 TX 칩:** 28-nm·32-Gb/s TX, 150-preset 4-tap FFE의 제작 칩 측정
+---
 
-- **SMACD 2025 · 공동 제1저자**
+**[40 Gb/s/lane TX 모델](../projects/high-speed-interface-research/docs/usb-tx-modeling.md#page-top)**<br>
+SMACD 2025 · **공동 제1저자**<br>
+TX 논리 모델을 전기 계층에 연결해 심볼 순서와 직렬화 동작을 검증했습니다.
 
-  [SystemVerilog-Based Modeling and Verification of 40-Gb/s/Lane PAM-3 Transmitter for USB4.0 Gen4](https://doi.org/10.1109/SMACD65553.2025.11092283)
+[SystemVerilog-Based Modeling and Verification of 40-Gb/s/Lane PAM-3 Transmitter for USB4.0 Gen4](https://doi.org/10.1109/SMACD65553.2025.11092283)
 
-  **USB PAM-3 TX 모델:** 40 Gb/s/lane TX 모델·시뮬레이션
+---
 
-- **SMACD 2025 · 공동 제1저자**
+**[25.6 GBaud/lane RX 모델](../projects/high-speed-interface-research/docs/usb-rx-ctle-modeling.md#page-top)**<br>
+SMACD 2025 · **공동 제1저자**<br>
+RX CTLE를 모델링하고 송수신 통합 환경에서 채널 보상과 데이터 복원을 검증했습니다.
 
-  [SystemVerilog-Based Modeling and Verification of 25.6-GBaud/Lane PAM-3 Receiver](https://doi.org/10.1109/SMACD65553.2025.11092233)
-
-  **USB PAM-3 RX 모델:** 25.6 GBaud/lane RX 모델·시뮬레이션
+[SystemVerilog-Based Modeling and Verification of 25.6-GBaud/Lane PAM-3 Receiver](https://doi.org/10.1109/SMACD65553.2025.11092233)
 
 ## 준비 중인 연구
 
-[석사 학위논문 · DS-SBM 설계·RFSoC 검증](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/projects/pam4-mlsd-thesis/README.md#page-top) · [Journal·DP-SMM 특허 출원 준비](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/docs/publications.md#page-top)
+- [석사 학위논문 · DS-SBM 설계와 RFSoC 검증](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/projects/pam4-mlsd-thesis/README.md#page-top)
+- [DP-SMM 저널 논문과 특허 출원 준비](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/docs/publications.md#page-top)
 
 ## 관련 설계·결과
 
-- **A-SSCC · DS-SBM:** [설계 구조](../projects/zcu208-pam4-dsp-portfolio/docs/architecture.md#page-top), [측정·구현 결과](../projects/zcu208-pam4-dsp-portfolio/docs/validation.md#page-top).
-- **LPDDR:** [TX 회로 검증과 Combo PHY 칩 측정](../projects/high-speed-interface-research/docs/lpddr.md#검증-결과와-조건).
-- **USB PAM-3:** [TX·RX 모델과 TX 칩 결과](../projects/high-speed-interface-research/docs/usb4-pam3.md#모델과-실리콘-결과의-구분), [차동 PAM-3 측정·채널별 FFE 검증](../projects/high-speed-interface-research/docs/pam3-differential-measurement.md#page-top).
-- **계측:** [장비별 역할·자동화·PCB·채널 분석](../projects/high-speed-interface-research/docs/measurement-equipment.md#page-top), [담당 역할·검증 자료](../projects/high-speed-interface-research/docs/evidence.md#page-top).
+[LPDDR·USB 연구 개요](../projects/high-speed-interface-research/README.md#page-top) · [측정 장비·자동화](../projects/high-speed-interface-research/docs/measurement-equipment.md#page-top) · [논문별 검증 자료](../projects/high-speed-interface-research/docs/evidence.md#page-top)
 
 <!-- page-navigation:bottom -->
 <p>

@@ -2,7 +2,7 @@
 
 <p align="right"><a href="mlsd.md#page-top"><img src="../../assets/readme/nav-ko.svg" alt="한국어" width="87" height="30"></a></p>
 
-# MLSD | Recovering a transmitted symbol sequence
+# How MLSD recovers data
 
 [← Term guide](../glossary.en.md#page-top) · [CV](../profile.en.md#page-top) · [Home](../../README.en.md#page-top)
 
@@ -37,7 +37,14 @@ For the first observation alone, `1.5` is closer to `0.7` than `−0.5`, favorin
 
 ## 3. Connect the example to PAM4 research
 
-[PAM4](pam-signaling.en.md#term-pam4) has four levels and therefore more candidates. Hardware design considers **which candidates to retain while reducing computation**. This is the problem addressed by DS-SBM and the follow-up DP-SMM work.
+Each [PAM4](pam-signaling.en.md#term-pam4) symbol has four possible values, so the two previous symbols can form 16 combinations. The detector groups these histories into **states** to predict the next observation.
+
+The detectors differ in how they calculate each candidate's accumulated error.
+
+- **RS-ACS**, the baseline detector, adds the current error to the previous total, compares the candidates and selects paths to carry forward one symbol at a time.
+- **DS-SBM**, the proposed detector, uses four states and retains two promising branches per state. It processes 32 symbols in eight parallel groups of four, then compares the costs of paths joining the groups.
+
+The DS-SBM detector used 35.7% fewer [FPGA logic blocks (LUTs)](hardware-workflow.en.md#term-lut) than RS-ACS. [Detector resource comparison](../../projects/zcu208-pam4-dsp-portfolio/docs/validation.en.md#detector-resources)
 
 [A-SSCC receiver architecture](../../projects/zcu208-pam4-dsp-portfolio/docs/architecture.en.md#page-top) · [RFSoC board measurements and BER](../../projects/zcu208-pam4-dsp-portfolio/docs/validation.en.md#board-measurements) · [How to read BER](measurements.en.md#term-ber)
 
@@ -53,9 +60,9 @@ For the first observation alone, `1.5` is closer to `0.7` than `−0.5`, favorin
 - **Path metric (PM):** cost accumulated along a path.
 - **Survivor:** path or branch information retained for later comparisons.
 
-With PAM4 and two previous symbols represented explicitly, there are `4 × 4 = 16` states. **RS-MLSD** (reduced-state MLSD) reduces states to lower hardware cost. [State count and algorithm](https://www.mathworks.com/help/comm/ref/comm.mlseequalizer-system-object.html)
+**RS-MLSD** (reduced-state MLSD) groups symbol histories into fewer states to reduce hardware cost. [State count and algorithm](https://www.mathworks.com/help/comm/ref/comm.mlseequalizer-system-object.html)
 
-**DS-SBM** propagates two survivor branches per visible state and combines segment-cost matrices. [A-SSCC design decisions](../../projects/zcu208-pam4-dsp-portfolio/docs/architecture.en.md#design-choices)
+**DS-SBM** (Dual-Survivor Segmented Branch Metric-Matrix) stores the costs of paths between each segment's starting and ending states in a matrix, then combines the matrices in stages. [A-SSCC design decisions](../../projects/zcu208-pam4-dsp-portfolio/docs/architecture.en.md#design-choices)
 
 **DP-SMM** retains two paths for each matrix element connecting the same start and end states, then reevaluates costs using actual symbol history. [Journal research](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/projects/dp-smm-journal/README.en.md#page-top)
 
