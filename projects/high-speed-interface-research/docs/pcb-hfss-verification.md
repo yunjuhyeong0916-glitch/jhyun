@@ -53,19 +53,28 @@ HFSS 해석 흐름은 PADS → ODB++ import → 적층·재료·두께 확인 �
 
 ## 3. LPDDR S-parameter
 
-주파수별 전달 S-parameter를 비교해 완만한 손실과 좁은 대역의 notch를 검토하고 배치·배선을 수정했습니다.
+칩 패드에서 커넥터까지 이어지는 여섯 경로를 HFSS로 해석했습니다. 6.4&nbsp;GHz에서 경로별 전달계수를 비교하고, 대역 내에서 신호가 급격히 약해지는 구간(notch)을 찾아 배치·배선을 수정했습니다.
 
-| 경로별 notch 비교 | 6.4 GHz에서의 경로별 전달 손실 |
+| LPDDR · 6.4 GHz | 전달계수 |
+|---|---:|
+| 여섯 경로 중 최댓값 | −1.58 dB |
+| 여섯 경로 중 최솟값 | −2.14 dB |
+| **최대·최소 차이** | **0.56 dB** |
+
+| 경로별 notch | 6.4 GHz 전달계수 |
 |---|---|
 | ![여러 전달 경로 중 일부에서 좁은 대역의 notch가 보이는 HFSS S-parameter 곡선](../assets/pcb_hfss_lpddr_sparams_notch.jpg) | ![6.4GHz에서 여섯 전달 경로의 값이 표시된 HFSS S-parameter 곡선](../assets/pcb_hfss_lpddr_sparams_6p4ghz.jpg) |
-
-오른쪽 HFSS 결과의 6.4-GHz 마커에서 여섯 전달 경로는 약 **−1.58~−2.14 dB**입니다.
 
 <a id="4-usb-보드에서는-신호-경로와-전원-공급-경로를-함께-검토"></a>
 
 ## 4. USB PCB·전달 특성
 
-USB TX 보드에서 GND via 배치와 전원 공급 경로를 검토했습니다. VDDQ 공급 위치와 VBIAS 연결을 정리하고, SMA 커넥터 주변 공간을 확보했습니다.
+USB TX 보드에서는 GND via 배치와 VDDQ 공급 위치, VBIAS 연결, SMA 커넥터 주변 여유 공간을 검토했습니다. 아래는 CLK와 DATA 경로의 HFSS 전달계수입니다.
+
+| USB · 12.8 GHz | 빨간색 곡선 | 파란색 곡선 |
+|---|---:|---:|
+| **CLK** | S(3,1)<br>−1.12 dB | S(4,2)<br>−1.11 dB |
+| **DATA** | S(1,4)<br>−1.25 dB | S(2,3)<br>−1.26 dB |
 
 <details>
 <summary>USB TX 보드의 배치·배선 화면 보기</summary>
@@ -79,8 +88,6 @@ USB TX 보드에서 GND via 배치와 전원 공급 경로를 검토했습니다
 | USB CLK 경로 | USB DATA 경로 |
 |---|---|
 | ![USB TX PCB의 CLK 전달 경로 S-parameter 곡선](../assets/pcb_hfss_usb_clock_sparams.png) | ![USB TX PCB의 DATA 전달 경로 S-parameter 곡선](../assets/pcb_hfss_usb_data_sparams.png) |
-
-**HFSS 결과 @ 12.8 GHz:** CLK 손실 약 1.11 dB, DATA 약 1.25 dB. 전달 S-parameter 커서값은 CLK −1.12/−1.11 dB, DATA −1.25/−1.26 dB입니다.
 
 <a id="5-실제-장비-연결에서-회로보드계측의-역할-구분"></a>
 
@@ -101,8 +108,8 @@ PPG·BERT의 입력·오류 검출 경로, 전원공급기와 오실로스코프
 
 ## 관련 논문
 
-- [A-SSCC 2026: LPDDR4X/5/5X Combo PHY](https://epapers2.org/asscc2026/ESR/paper_details.php?paper_id=1141) — 제작 칩의 TX Eye·RX margin. 채택·발표 예정.
-- [IEEE TVLSI 2026: PAM-3 TX·150-preset FFE](https://doi.org/10.1109/TVLSI.2026.3701343) — USB PAM-3 TX의 제작 칩 측정.
+- [LPDDR4X/5/5X Combo PHY](https://epapers2.org/asscc2026/ESR/paper_details.php?paper_id=1141) · IEEE A-SSCC 2026 · TX Eye와 RX 마진 측정
+- [150-preset FFE를 적용한 PAM-3 TX](https://doi.org/10.1109/TVLSI.2026.3701343) · IEEE TVLSI 2026 · USB TX 칩 측정
 
 <!-- page-navigation:bottom -->
 <p>

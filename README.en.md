@@ -1,35 +1,26 @@
 <a id="page-top"></a>
 
-<p align="right">
-<a href="https://github.com/yunjuhyeong0916-glitch/jhyun#page-top" title="한국어"><img src="assets/readme/nav-ko.svg" alt="한국어" width="87" height="30"></a>
+# <a href="https://github.com/yunjuhyeong0916-glitch/jhyun#page-top"><img align="right" src="assets/readme/nav-ko.svg" width="86" alt="한국어"></a>[Juhyeong Yun](docs/profile.en.md#page-top)
+
+**High-Speed Interface & DSP Transceiver Research**<br>
+M.S. candidate in Electronics and Communications Engineering · Kwangwoon University · Feb 2027 (expected)
+
+I research JEDEC [LPDDR](projects/high-speed-interface-research/docs/lpddr.en.md#page-top) and [USB4 Gen4](projects/high-speed-interface-research/docs/usb4-pam3.en.md#page-top) interfaces and [DSP-based transceivers](docs/README.en.md#dsp-research) for high-speed links.
+
+[CV](docs/profile.en.md#page-top) · [6 papers](docs/publications.en.md#page-top) · [Validation](#measurement--verification) · [Glossary](docs/glossary.en.md#page-top)
+
+<a id="key-results"></a>
+
+## Selected work
+
+<p align="center">
+<a href="projects/zcu208-pam4-dsp-portfolio/README.en.md#page-top"><img width="410" src="assets/readme/card-pam4.en.svg" alt="PAM4 DSP · 8 Gb/s · RFSoC validation · DS-SBM detector RTL and RFSoC integration · 35.7% fewer detector LUTs than RS-ACS"></a>
+<a href="projects/high-speed-interface-research/docs/lpddr-tx-circuit-verification.en.md#page-top"><img width="410" src="assets/readme/card-lpddr.en.svg" alt="LPDDR TX · 15.6 Gb/s · Circuit simulation · Low-voltage TX design and post-layout verification · Eye width grew from 37 to 45.4 ps with FFE"></a>
+<a href="projects/high-speed-interface-research/docs/lpddr-combo.en.md#page-top"><img width="410" src="assets/readme/card-combo.en.svg" alt="LPDDR Combo · 14 Gb/s/pin · 28 nm silicon · TX design for nine blocks and joint chip testing · TX eye with four DQs active: 0.41 UI · 65.3 mV"></a>
+<a href="projects/high-speed-interface-research/docs/usb4-pam3.en.md#page-top"><img width="410" src="assets/readme/card-usb.en.svg" alt="USB PAM-3 · 32 Gb/s · 28 nm silicon · TX RTL, RX CTLE model and joint TX measurements · Eye heights with FFE: 21.16 / 19.80 mV"></a>
 </p>
 
-# [Juhyeong Yun](docs/profile.en.md#page-top) | High-Speed Interface & DSP Transceiver Research
-
-Kwangwoon University · M.S. candidate · **Expected Feb 2027**
-
-I research **high-speed interfaces** based on JEDEC [LPDDR](projects/high-speed-interface-research/docs/lpddr.en.md#page-top) and [USB4 Gen4](projects/high-speed-interface-research/docs/usb4-pam3.en.md#page-top) specifications, and **[DSP-based transceivers](docs/README.en.md#dsp-research)** for ultra-high-speed communication.
-
-<p>
-<a href="docs/profile.en.md#page-top" title="Research CV"><img src="assets/readme/nav-cv-en.svg" alt="Research CV" width="122" height="30"></a>
-<a href="#user-content-dsp-research" title="DSP / FPGA"><img src="assets/readme/nav-dsp.svg" alt="DSP / FPGA" width="115" height="30"></a>
-<a href="#user-content-interface-research" title="LPDDR / USB"><img src="assets/readme/nav-interface.svg" alt="LPDDR / USB" width="125" height="30"></a>
-<a href="#measurement--verification" title="Verification"><img src="assets/readme/nav-measurement-en.svg" alt="Verification" width="119" height="30"></a>
-<a href="#research-publications" title="Papers"><img src="assets/readme/nav-papers-en.svg" alt="Papers" width="90" height="30"></a>
-</p>
-
-<p>
-<a href="#user-content-dsp-research" title="Expand DSP transceiver research"><img src="assets/readme/research-dsp-en.svg" alt="DSP transceiver research — Detector RTL design and RFSoC board validation" width="410"></a>
-<a href="#user-content-interface-research" title="Expand LPDDR and USB interface research"><img src="assets/readme/research-interface-en.svg" alt="LPDDR / USB interfaces — TX circuits, TX/RX models and silicon measurements" width="410"></a>
-</p>
-
-## Key results
-
-- **[DSP / FPGA](#user-content-dsp-research): 8-Gb/s PAM4** physical-channel validation; **[35.7% fewer detector LUTs](projects/zcu208-pam4-dsp-portfolio/docs/validation.en.md#detector-resources)** than RS-ACS
-- **[LPDDR](#user-content-interface-research): 15.6-Gb/s TX design**; 14-Gb/s/pin Combo PHY measurement participation
-- **[USB&nbsp;PAM&#8209;3](#user-content-usb-research): TX RTL / RX CTLE models**; 32-Gb/s TX chip measurement participation
-
-In line with current design trends, I use [AI](docs/ai-assisted-dsp-workflow.en.md#page-top) to assist with RTL, testbenches and automation code for repeatable verification and measurements.
+[DSP transceivers](#user-content-dsp-research) · [LPDDR and USB interfaces](#user-content-interface-research) · [AI-assisted automation](docs/ai-assisted-dsp-workflow.en.md#page-top)
 
 <details>
 <summary><h2 id="dsp-transceiver-research">DSP transceiver research</h2></summary>
@@ -71,11 +62,11 @@ IEEE A-SSCC 2026 · <strong>First author · Accepted</strong>
 <a id="masters-thesis--ds-sbm-and-dp-smm-comparison-in-progress"></a>
 <a id="journal-preparation--dp-smm-design-and-verification-in-progress"></a>
 
-My [master’s thesis](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/projects/pam4-mlsd-thesis/README.en.md#page-top) develops the **DS-SBM architecture and RFSoC validation from A-SSCC; the manuscript is being finalized**. The [DP-SMM journal project](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/projects/dp-smm-journal/README.en.md#page-top) is **follow-up work in progress**, extending the design to retain two paths per matrix entry.
+My [master’s thesis](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/projects/pam4-mlsd-thesis/README.en.md#page-top) describes the DS-SBM architecture and its validation on the RFSoC. The [DP-SMM journal project](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/projects/dp-smm-journal/README.en.md#page-top) is **follow-up work in progress**, extending the design to retain two paths per matrix entry.
 
 <a id="ai-assistance"></a>
 
-[AI, MATLAB MCP and measurement automation](docs/ai-assisted-dsp-workflow.en.md#page-top) · [MLSD worked example](docs/concepts/mlsd.en.md#page-top)
+I used [AI and MATLAB MCP](docs/ai-assisted-dsp-workflow.en.md#page-top) to help write RTL, build testbenches and automate repeated measurements. [MLSD worked example](docs/concepts/mlsd.en.md#page-top)
 
 </details>
 
@@ -137,7 +128,7 @@ The PHY shares clock and phase-alignment resources across LPDDR4X/5/5X modes. Or
 
 <blockquote>
 <strong>14&nbsp;Gb/s/pin · Four DQs active · TX eye 0.41&nbsp;UI / 65.3&nbsp;mV</strong><br>
-<strong>My role:</strong> TX circuit/model design, measurement PCB design and HFSS analysis; participation in chip measurements.<br>
+<strong>My role:</strong> TX circuit design, DQ TX modeling, PCB design, HFSS analysis and joint chip measurements.<br>
 28-nm silicon measurements · IEEE A-SSCC 2026 <strong>Co-author · Accepted</strong>
 </blockquote>
 
@@ -160,7 +151,7 @@ Orange outlines mark the 11B7S encoder/scrambler RTL I designed and integrated w
 </p>
 
 <blockquote>
-<strong>32&nbsp;Gb/s · Eye height with FFE: upper 21.16&nbsp;mV / lower 19.80&nbsp;mV</strong><br>
+<strong>32&nbsp;Gb/s · Eye height with FFE, upper 21.16&nbsp;mV / lower 19.80&nbsp;mV</strong><br>
 <strong>My role:</strong> TX RTL, RX CTLE modeling and integrated verification; participation in differential TX silicon measurements.<br>
 IEEE TVLSI 2026 <strong>Co-first author</strong>
 </blockquote>
@@ -178,46 +169,35 @@ CH3: 17.3-dB loss at 10.24&nbsp;GHz · PRBS15 · scrambler on. Upper and lower e
 
 ## Measurement / verification
 
-### FPGA measurement and validation
+<a id="fpga-measurement-and-validation"></a>
 
-[RFSoC board measurements](projects/zcu208-pam4-dsp-portfolio/docs/validation.en.md#board-measurements) · [Vivado resources and timing](projects/zcu208-pam4-dsp-portfolio/docs/validation.en.md#fpga-resources-and-timing) · [Vitis setup and control](projects/zcu208-pam4-dsp-portfolio/docs/vitis-bringup.en.md#page-top)
+**FPGA implementation and board validation**
 
-<details>
-<summary>FPGA measurements, board control and automation</summary>
-
-- **[RFSoC board measurements](projects/zcu208-pam4-dsp-portfolio/docs/validation.en.md#board-measurements):** Captured signals through the ZCU208 DAC → ISI board → ADC path and evaluated BER using PL PRBS checker counts.
-
-- **[FPGA implementation · Vivado](projects/zcu208-pam4-dsp-portfolio/docs/validation.en.md#fpga-resources-and-timing):** Checked resource utilization and timing margin after RTL implementation.
-
-- **[Board setup and control · Vitis](projects/zcu208-pam4-dsp-portfolio/docs/vitis-bringup.en.md#page-top):** Configured JTAG launch, clock and RFDC initialization, RX coefficient updates and data collection.
-
-- **[Measurement automation](docs/ai-assisted-dsp-workflow.en.md#zcu208-measurement-harness):** Connected condition-specific app builds and execution with UART logging, then calculated BER from ILA counts in Python.
-
-</details>
+| Stage | What I checked |
+|---|---|
+| [Vivado](projects/zcu208-pam4-dsp-portfolio/docs/validation.en.md#fpga-resources-and-timing) | Detector LUT and FF counts, plus timing slack for the full FPGA design |
+| [Vitis](projects/zcu208-pam4-dsp-portfolio/docs/vitis-bringup.en.md#page-top) | JTAG launch, clock and RFDC setup, and RX coefficient updates |
+| [RFSoC](projects/zcu208-pam4-dsp-portfolio/docs/validation.en.md#board-measurements) | BER from PRBS checker counts along the DAC → ISI board → ADC path |
+| [Automation](docs/ai-assisted-dsp-workflow.en.md#zcu208-measurement-harness) | Per-condition builds and runs, UART logging and ILA counter analysis |
 
 <a id="28-nm-silicon-validation-with-pcb-design-and-hfss-analysis"></a>
+<a id="28-nm-chip-measurements--pcb-and-hfss-analysis"></a>
 
-### 28-nm chip measurements / PCB and HFSS analysis
+**28 nm silicon measurements and board analysis**
 
-[PCB/HFSS](projects/high-speed-interface-research/docs/pcb-hfss-verification.en.md#page-top) · [LPDDR Eye and Shmoo](projects/high-speed-interface-research/docs/lpddr-combo.en.md#lpddr-combo-result) · [USB differential measurements](projects/high-speed-interface-research/docs/pam3-differential-measurement.en.md#page-top) · [Equipment and automation](projects/high-speed-interface-research/docs/measurement-equipment.en.md#page-top)
-
-<details>
-<summary>Chip measurements, PCB analysis and instrument automation</summary>
-
-- **[PCB design and HFSS analysis](projects/high-speed-interface-research/docs/pcb-hfss-verification.en.md#page-top):** Analyzed transmission characteristics of the LPDDR measurement PCB and reviewed USB TX ground and power paths.
-
-- **28-nm chip measurements:** Measured [LPDDR TX eyes and RX Shmoo](projects/high-speed-interface-research/docs/lpddr-combo.en.md#lpddr-combo-result) and compared [USB differential PAM&#8209;3 upper and lower eyes before and after FFE](projects/high-speed-interface-research/docs/pam3-differential-measurement.en.md#page-top).
-
-- **[Instrument automation](projects/high-speed-interface-research/docs/measurement-equipment.en.md#page-top):** Coordinated power-supply, BERT and I2C control for voltage and timing sweeps. Applied early error stops and boundary searches, and logged results to CSV.
-
-</details>
+| Stage | Evaluation |
+|---|---|
+| [PCB and HFSS](projects/high-speed-interface-research/docs/pcb-hfss-verification.en.md#page-top) | LPDDR board transmission and USB TX power and ground paths |
+| [LPDDR Combo](projects/high-speed-interface-research/docs/lpddr-combo.en.md#lpddr-combo-result) | Voltage and timing margins from the TX eye and RX Shmoo |
+| [USB PAM&#8209;3](projects/high-speed-interface-research/docs/pam3-differential-measurement.en.md#page-top) | Upper and lower eyes on the same channel with FFE off and on |
+| [Automation](projects/high-speed-interface-research/docs/measurement-equipment.en.md#page-top) | Supply, BERT and I²C control for voltage and timing sweeps and boundary searches |
 
 ## Research publications
 
-**1 first-author · 4 co-first-author · 1 co-author papers** · [Full publication list](docs/publications.en.md#page-top)
+**6 papers · 1 as first author · 4 as co-first author · 1 as co-author** · [Full publication list](docs/publications.en.md#page-top)
 
 <details>
-<summary>Six papers, author roles and presentation status</summary>
+<summary>Six papers and author roles</summary>
 
 ### DSP-based transceivers
 
@@ -233,8 +213,6 @@ CH3: 17.3-dB loss at 10.24&nbsp;GHz · PRBS15 · scrambler on. Upper and lower e
 - **IEEE TVLSI 2026 · Co-first author:** [PAM&#8209;3 TX with 150-preset four-tap FFE](https://doi.org/10.1109/TVLSI.2026.3701343)
 - **SMACD 2025 · Co-first author:** [USB4 Gen4 PAM&#8209;3 TX model](https://doi.org/10.1109/SMACD65553.2025.11092283)
 - **SMACD 2025 · Co-first author:** [PAM&#8209;3 RX model](https://doi.org/10.1109/SMACD65553.2025.11092233)
-
-Both IEEE A-SSCC 2026 papers are accepted, with presentations forthcoming as of 2026-10-07. [Full publication list](docs/publications.en.md#page-top)
 
 </details>
 

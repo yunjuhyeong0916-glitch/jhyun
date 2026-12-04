@@ -25,7 +25,7 @@
 
 ## Ongoing work
 
-[Master’s thesis: DS-SBM](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/projects/pam4-mlsd-thesis/README.en.md#page-top) — manuscript being finalized. [Journal: DP-SMM](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/projects/dp-smm-journal/README.en.md#page-top) — in progress, patent application in preparation.
+[Master’s thesis: DS-SBM](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/projects/pam4-mlsd-thesis/README.en.md#page-top) · [Journal: DP-SMM](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/projects/dp-smm-journal/README.en.md#page-top) — in progress, patent application in preparation.
 
 ---
 

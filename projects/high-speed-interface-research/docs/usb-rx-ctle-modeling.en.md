@@ -6,7 +6,11 @@
 
 [Home](https://github.com/yunjuhyeong0916-glitch/jhyun/blob/main/README.en.md#page-top) · [Project](usb4-pam3.en.md#page-top) · [Detailed notes (Korean)](usb-rx-ctle-modeling.md#page-top)
 
-I modeled the CTLE and verified its integration into the RX. Fixing the bias and input common-mode condition before sweeping R/C made it possible to compare frequency response without changing several operating-point variables at once.
+## Programmable CTLE
+
+I modeled the CTLE in XMODEL for a **25.6 GBaud/lane receiver**. I fixed the bias and input common-mode voltage before sweeping resistance and capacitance so that shifts in the operating point would not mask the effect of equalization.
+
+<img src="../assets/usb_rx_ctle_programmable_model.png" width="560" alt="Differential input stage, programmable RZ and CZ and current mirror in the CTLE model">
 
 <a id="usb-rx-ctle-result"></a>
 

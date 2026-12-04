@@ -18,9 +18,32 @@ The HFSS analysis workflow imports PADS ODB++, checks stackup/materials/thicknes
 
 ## Transmission results
 
-The LPDDR model gives **−1.58 to −2.14 dB across six transmission paths at 6.4 GHz**. In the USB model, loss at 12.8 GHz is about **1.11 dB for CLK** and **1.25 dB for DATA**. These are HFSS electromagnetic-analysis results.
+### LPDDR · Six pad-to-connector paths
 
-![LPDDR HFSS transmission markers at 6.4 GHz](../assets/pcb_hfss_lpddr_sparams_6p4ghz.jpg)
+I compared the HFSS transmission coefficients at 6.4&nbsp;GHz and checked the full sweep for narrow notches before revising the board layout.
+
+| LPDDR · 6.4 GHz | Transmission |
+|---|---:|
+| Highest of six paths | −1.58 dB |
+| Lowest of six paths | −2.14 dB |
+| **Spread** | **0.56 dB** |
+
+| Notches across paths | Markers at 6.4 GHz |
+|---|---|
+| ![Narrow notches in the LPDDR HFSS frequency sweep](../assets/pcb_hfss_lpddr_sparams_notch.jpg) | ![LPDDR HFSS transmission markers at 6.4 GHz](../assets/pcb_hfss_lpddr_sparams_6p4ghz.jpg) |
+
+### USB TX · Clock and data paths
+
+I reviewed the ground vias, VDDQ supply points, VBIAS connections and SMA clearance. The table lists the HFSS transmission coefficients for the port pairs in each plot.
+
+| USB · 12.8 GHz | Red trace | Blue trace |
+|---|---:|---:|
+| **CLK** | S(3,1)<br>−1.12 dB | S(4,2)<br>−1.11 dB |
+| **DATA** | S(1,4)<br>−1.25 dB | S(2,3)<br>−1.26 dB |
+
+| USB CLK | USB DATA |
+|---|---|
+| ![Clock path transmission at 12.8 GHz](../assets/pcb_hfss_usb_clock_sparams.png) | ![Data path transmission at 12.8 GHz](../assets/pcb_hfss_usb_data_sparams.png) |
 
 [LPDDR Combo silicon results](lpddr-combo.en.md#lpddr-combo-result) · [USB differential measurements](pam3-differential-measurement.en.md#page-top)
 

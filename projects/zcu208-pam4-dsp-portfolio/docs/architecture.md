@@ -2,7 +2,7 @@
 
 <p align="right"><a href="architecture.en.md#page-top"><img src="../../../assets/readme/nav-en.svg" alt="English" width="96" height="30"></a></p>
 
-# A-SSCC DS-SBM PAM4 DSP 설계 구조
+# PAM4 송수신기 구조 · DS-SBM
 
 <!-- page-navigation:top -->
 <p>
@@ -11,7 +11,7 @@
 </p>
 <!-- /page-navigation:top -->
 
-[MLSD 개념](../../../docs/concepts/mlsd.md#page-top) · [MLSD 설계 판단](design-decisions.md#page-top) · [Vitis·FPGA 구동](vitis-bringup.md#page-top) · [측정·검증 결과](validation.md#page-top)
+[IEEE A-SSCC 2026 · Fig. 2](https://epapers2.org/asscc2026/ESR/paper_details.php?paper_id=1351) · [MLSD 개념](../../../docs/concepts/mlsd.md#page-top) · [Vitis 제어](vitis-bringup.md#page-top) · [측정·구현 결과](validation.md#page-top)
 
 <a id="논문-전체-구조"></a>
 <a id="asscc-top-architecture"></a>
@@ -20,31 +20,30 @@
 
 <a href="https://github.com/yunjuhyeong0916-glitch/jhyun/blob/main/projects/zcu208-pam4-dsp-portfolio/assets/mlsd_paper_system_architecture.svg" title="A-SSCC PAM4 송수신기 전체 구조 확대 보기"><img src="../assets/mlsd_paper_system_architecture.svg" alt="A-SSCC 논문의 FPGA 기반 PAM4 송수신기 PS·PL·RF Data Converter와 ISI 보드 연결 구조" width="715"></a>
 
-A-SSCC 2026, Fig. 2의 전체 시스템 구조. [논문 정보](https://epapers2.org/asscc2026/ESR/paper_details.php?paper_id=1351)
-
-PS 제어, PL의 TX·RX 데이터 경로, RF Data Converter와 ISI 보드의 연결을 보여줍니다. PS는 GPIO·BRAM 경로로 설정을 적용하고, PL은 DAC 송신과 ADC 수신 데이터를 처리합니다.
+ZCU208의 프로세서(PS)는 GPIO와 BRAM으로 모드와 계수를 설정합니다. FPGA 로직(PL)은 TX 필터 출력을 DAC로 보내고, ISI 보드를 통과해 ADC로 돌아온 신호에서 심볼을 복원합니다.
 
 ## 병렬 데이터 경로
 
-ZCU208의 XCZU48DR-FSVG1517-2-E에서 ADC·DAC를 각각 4 GS/s로 설정했습니다. 기존 구현 보고서의 ADC 클록은 125 MHz, DAC 클록은 500 MHz입니다. ADC 병렬 경로의 설계 처리량은 **32 samples × 125 MHz = 4 Gsamples/s**입니다.
+4 GS/s로 동작하는 ADC의 출력을 125 MHz 클록으로 처리하려면 **한 클록에 32개 샘플**을 받아야 합니다. ZCU208의 XCZU48DR-FSVG1517-2-E에 이 병렬 경로를 구현했습니다. DAC의 샘플링 속도도 4 GS/s이며 송신 데이터 경로는 500 MHz로 동작합니다.
 
-| 블록 | 역할 | 설계 항목 |
-|---|---|---|
-| PRBS·PAM4 생성 | 송신 패턴·심볼 레벨 생성 | 병렬 패턴 순서·레벨 매핑 |
-| TX FIR | 송신 파형 보상 | 8-tap 고정소수점 연산·파이프라인 |
-| RFDC·FIFO | DAC 송신·ADC 수신과 병렬 데이터 연결 | valid·ready·레인 순서 |
-| RX FIR | 수신 채널 등화 | 21-tap·포화 연산·지연 정렬 |
-| 메트릭 계산 | 심볼 후보의 거리·상태 변환 계산 | 4개의 축소 상태(visible state)·상태별 두 survivor branch |
-| min-plus 결합 | 구간별 상태 변환 연결 | 논문의 8개 4-symbol 구간·계층적 결합 |
-| 경로 복원 | 상태 이력으로 수신 심볼 결정 | metric·survivor·valid 정렬 |
-| 런타임 제어 | FIR·검출기 설정 적용 | BRAM 계수 로딩·GPIO·PS 제어 |
-| PRBS·ILA | 데이터·오류·내부 상태 관측 | lock 이후 오류 집계·캡처 |
+| 단계 | 데이터 처리 방식 |
+|---|---|
+| TX | PRBS를 PAM4 레벨로 매핑하고 8-tap FIR로 송신 파형을 보상합니다. |
+| RFDC·FIFO | 레인 순서를 유지하며 valid·ready 신호로 데이터를 전달합니다. |
+| RX | 21-tap FFE로 채널 왜곡을 보상하고 3-tap PR 필터로 잔류 ISI를 조절합니다. |
+| 검출·검사 | 복원한 심볼과 valid 신호의 지연을 맞추고 PRBS 검사기가 동기화된 뒤 오류를 집계합니다. |
 
 ## DS-SBM 메트릭
 
-논문의 DS-SBM RS-MLSD는 4개의 축소 상태(visible state)와 상태별 두 survivor branch를 사용합니다. 구간별 branch metric 행렬을 계층적으로 결합해 심볼 간 ACS 의존성을 다룹니다. [후보 보존·행렬 결합의 설계 판단](design-decisions.md#page-top)
+심볼마다 이전 경로 비용을 갱신해야 하는 ACS 연산을 32단으로 직렬 연결하면 한 클록에 처리할 조합 경로가 길어집니다. DS-SBM은 구간별 비용을 병렬로 계산한 뒤 합칩니다.
 
-[관련 논문](https://epapers2.org/asscc2026/ESR/paper_details.php?paper_id=1351) · [검증 결과](validation.md#page-top)
+![왼쪽은 네 상태에서 후보를 유지하는 과정, 오른쪽은 여덟 구간의 메트릭 행렬을 결합하는 과정](../assets/mlsd_paper_architecture.png)
+
+1. **후보 선택** — 왼쪽 그림처럼 네 개의 축소 상태마다 두 분기를 남깁니다. 시작 상태와 도착 상태에 따른 비용을 4×4 행렬로 나타냅니다.
+2. **구간 결합** — 오른쪽 위에서 32심볼을 네 심볼씩 여덟 구간으로 나눕니다. 인접한 두 구간을 연결할 때 중간 상태별 비용 합의 최솟값을 택해 행렬을 8 → 4 → 2 → 1개로 줄입니다.
+3. **경로 복원** — 마지막 행렬로 경로 비용을 갱신하고 선택된 분기의 이력을 따라 수신 심볼을 복원합니다. 고정소수점 연산의 포화와 파이프라인 지연을 고려해 비용·경로 이력·valid를 정렬했습니다.
+
+[후보 선택과 행렬 결합식](design-decisions.md#page-top) · [RS-ACS 대비 검출기 자원](validation.md#detector-resources)
 
 <!-- page-navigation:bottom -->
 <p>

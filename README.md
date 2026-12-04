@@ -1,35 +1,24 @@
 <a id="page-top"></a>
 
-<p align="right">
-<a href="README.en.md#page-top" title="English"><img src="assets/readme/nav-en.svg" alt="English" width="96" height="30"></a>
-</p>
+# <a href="README.en.md#page-top"><img align="right" src="assets/readme/nav-en.svg" width="86" alt="English"></a>[윤주형](docs/profile.md#page-top)
 
-# [윤주형](docs/profile.md#page-top) | High-Speed Interface·DSP Transceiver 연구
+**High-Speed Interface·DSP Transceiver 연구**<br>
+광운대학교 전자통신공학 석사과정 · 2027.02&nbsp;졸&#8288;업&nbsp;예&#8288;정
 
-광운대학교 · 전자통신공학 석사 · **2027.02&nbsp;졸&#8288;업&nbsp;예&#8288;정**
+[JEDEC LPDDR](projects/high-speed-interface-research/docs/lpddr.md#page-top)·[USB4 Gen4](projects/high-speed-interface-research/docs/usb4-pam3.md#page-top) 규격에 맞춘 고속 인터페이스와 초고속 통신용 [DSP 기반 송수신기](projects/README.md#dsp-transceiver-research)를 연구합니다.
 
-안녕하세요. 윤주형입니다. JEDEC [LPDDR](projects/high-speed-interface-research/docs/lpddr.md#page-top)·[USB4 Gen4](projects/high-speed-interface-research/docs/usb4-pam3.md#page-top) 규격 기반의 **High-Speed Interface**와 Ultra High-Speed 통신을 위한 <strong><a href="projects/README.md#dsp-transceiver-research">DSP 기반 Transceiver</a></strong>를 연구합니다.
-
-<p>
-<a href="docs/profile.md#page-top" title="연구 이력"><img src="assets/readme/nav-cv.svg" alt="연구 이력" width="110" height="30"></a>
-<a href="#user-content-dsp-research" title="DSP / FPGA"><img src="assets/readme/nav-dsp.svg" alt="DSP / FPGA" width="115" height="30"></a>
-<a href="#user-content-interface-research" title="LPDDR / USB"><img src="assets/readme/nav-interface.svg" alt="LPDDR / USB" width="125" height="30"></a>
-<a href="#측정검증" title="측정·검증"><img src="assets/readme/nav-measurement.svg" alt="측정·검증" width="113" height="30"></a>
-<a href="#연구-성과-논문" title="논문"><img src="assets/readme/nav-papers.svg" alt="논문" width="76" height="30"></a>
-</p>
-
-<p>
-<a href="#user-content-dsp-research" title="DSP 기반 송수신기 연구 펼쳐보기"><img src="assets/readme/research-dsp.svg" alt="DSP 기반 송수신기 연구 — 검출기 RTL 설계·RFSoC 보드 검증" width="410"></a>
-<a href="#user-content-interface-research" title="LPDDR·USB 인터페이스 연구 펼쳐보기"><img src="assets/readme/research-interface.svg" alt="LPDDR·USB 인터페이스 연구 — TX 회로·TX/RX 모델·실리콘 측정" width="410"></a>
-</p>
+[연구 이력](docs/profile.md#page-top) · [논문 6편](docs/publications.md#page-top) · [측정·검증](#측정검증) · [용어 안내](docs/glossary.md#page-top)
 
 ## 대표 성과
 
-- **[DSP·FPGA](#user-content-dsp-research): PAM4 8&nbsp;Gb/s** 물리채널 검증, RS-ACS 대비 검출기 **[LUT 35.7% 감소](projects/zcu208-pam4-dsp-portfolio/docs/validation.md#detector-resources)**
-- **[LPDDR](#user-content-interface-research): 15.6&nbsp;Gb/s TX 회로 설계**, 14&nbsp;Gb/s/pin Combo PHY 칩 측정 참여
-- **[USB&nbsp;PAM&#8209;3](#user-content-usb-research): TX RTL·RX CTLE 모델링**, 32&nbsp;Gb/s TX 칩 측정 참여
+<p align="center">
+<a href="projects/zcu208-pam4-dsp-portfolio/README.md#page-top"><img width="410" src="assets/readme/card-pam4.svg" alt="PAM4 DSP · 8 Gb/s · RFSoC 보드 검증 · DS-SBM 검출기 RTL 설계 및 RFSoC 통합 · RS-ACS 대비 검출기 LUT 35.7% 감소"></a>
+<a href="projects/high-speed-interface-research/docs/lpddr-tx-circuit-verification.md#page-top"><img width="410" src="assets/readme/card-lpddr.svg" alt="LPDDR TX · 15.6 Gb/s · 회로 시뮬레이션 · 저전압 TX 설계 및 Post-Layout 검증 · FFE 적용 후 Eye 폭 37 → 45.4 ps"></a>
+<a href="projects/high-speed-interface-research/docs/lpddr-combo.md#page-top"><img width="410" src="assets/readme/card-combo.svg" alt="LPDDR Combo · 14 Gb/s/pin · 28 nm 칩 측정 · TX 9개 블록 설계 및 칩 측정 참여 · DQ 4개 활성 시 TX Eye 0.41 UI · 65.3 mV"></a>
+<a href="projects/high-speed-interface-research/docs/usb4-pam3.md#page-top"><img width="410" src="assets/readme/card-usb.svg" alt="USB PAM-3 · 32 Gb/s · 28 nm 칩 측정 · TX RTL·RX CTLE 모델링 및 칩 측정 참여 · FFE 적용 후 Eye 높이 21.16 / 19.80 mV"></a>
+</p>
 
-최근 설계 트렌드에 맞게 [AI](docs/ai-assisted-dsp-workflow.md#page-top)를 RTL·테스트벤치 작성과 반복 검증·측정 자동화 코드 구성에 활용합니다.
+[DSP 기반 송수신기](#user-content-dsp-research) · [LPDDR·USB 인터페이스](#user-content-interface-research) · [AI·측정 자동화](docs/ai-assisted-dsp-workflow.md#page-top)
 
 <details>
 <summary><h2 id="dsp-기반-송수신기-연구">DSP 기반 송수신기 연구</h2></summary>
@@ -71,11 +60,11 @@ IEEE A-SSCC 2026 · <strong>제1저자 · 채택</strong>
 <a id="학위논문-연구--ds-sbmdp-smm-비교-진행-중"></a>
 <a id="journal-준비--dp-smm-설계검증-진행-중"></a>
 
-[학위논문](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/projects/pam4-mlsd-thesis/README.md#page-top)은 A-SSCC의 DS-SBM 구조·RFSoC 검증을 상세히 정리한 연구로, <strong>원고 마무리 중</strong>입니다. [Journal의 DP-SMM](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/projects/dp-smm-journal/README.md#page-top)은 행렬 원소에 두 경로를 보존하도록 확장한 <strong>후속 연구 (진행 중)</strong>입니다.
+[학위논문](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/projects/pam4-mlsd-thesis/README.md#page-top)에서는 DS-SBM 구조와 RFSoC 검증 결과를 다룹니다. [Journal의 DP-SMM](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/projects/dp-smm-journal/README.md#page-top)은 행렬 원소에 두 경로를 보존하도록 확장한 <strong>후속 연구 (진행 중)</strong>입니다.
 
 <a id="ai-활용-범위"></a>
 
-[AI 활용·MATLAB MCP·측정 자동화 harness](docs/ai-assisted-dsp-workflow.md#page-top) · [MLSD를 예제로 이해하기](docs/concepts/mlsd.md#page-top)
+최근 설계 트렌드에 맞춰 [AI와 MATLAB MCP](docs/ai-assisted-dsp-workflow.md#page-top)를 RTL·테스트벤치 작성과 반복 측정 자동화에 활용했습니다. [MLSD 동작 예제](docs/concepts/mlsd.md#page-top)
 
 </details>
 
@@ -138,7 +127,7 @@ LPDDR4X·5/5X의 클록·위상 조정 자원을 공유하는 구조입니다. �
 <blockquote>
 <strong>14&nbsp;Gb/s/pin · 4-DQ 활성 · TX Eye 0.41&nbsp;UI / 65.3&nbsp;mV</strong><br>
 <strong>담당:</strong> TX 회로·DQ TX Verilog 모델, 측정용 PCB 설계·HFSS 분석. 칩 측정 참여.<br>
-28&nbsp;nm 제작 칩 측정 · IEEE A-SSCC 2026 <strong>공&#8288;동&#8288;저&#8288;자 · 채택</strong>
+28&nbsp;nm 칩 측정 · IEEE A-SSCC 2026 <strong>공&#8288;동&#8288;저&#8288;자 · 채택</strong>
 </blockquote>
 
 [TX 모델·측정 결과](projects/high-speed-interface-research/docs/lpddr-combo.md#lpddr-combo-result) · [PCB·HFSS](projects/high-speed-interface-research/docs/lpddr-combo-si-pi.md#page-top) · [논문](https://epapers2.org/asscc2026/ESR/paper_details.php?paper_id=1141)
@@ -160,7 +149,7 @@ LPDDR4X·5/5X의 클록·위상 조정 자원을 공유하는 구조입니다. �
 </p>
 
 <blockquote>
-<strong>32&nbsp;Gb/s · FFE 적용 후 Eye 높이: 상단 21.16&nbsp;mV / 하단 19.80&nbsp;mV</strong><br>
+<strong>32&nbsp;Gb/s · FFE 적용 후 Eye 높이 상단 21.16&nbsp;mV / 하단 19.80&nbsp;mV</strong><br>
 <strong>담당:</strong> TX RTL·RX CTLE 모델링과 통합 검증, TX 칩의 차동 신호 측정 참여.<br>
 IEEE TVLSI 2026 <strong>공동 제1저자</strong>
 </blockquote>
@@ -178,46 +167,35 @@ CH#3 손실 17.3&nbsp;dB @ 10.24&nbsp;GHz · PRBS15 · scrambler on. 같은 채�
 
 ## 측정·검증
 
-### FPGA 측정·검증
+<a id="fpga-측정검증"></a>
 
-[RFSoC 보드 측정](projects/zcu208-pam4-dsp-portfolio/docs/validation.md#isi-보드를-통한-rfsoc-측정) · [Vivado 자원·타이밍](projects/zcu208-pam4-dsp-portfolio/docs/validation.md#fpga-자원타이밍) · [Vitis 초기화·제어](projects/zcu208-pam4-dsp-portfolio/docs/vitis-bringup.md#page-top)
+**FPGA 구현과 보드 검증**
 
-<details>
-<summary>FPGA 측정·구동·자동화 내용 보기</summary>
-
-- **[RFSoC 보드 측정](projects/zcu208-pam4-dsp-portfolio/docs/validation.md#isi-보드를-통한-rfsoc-측정):** ZCU208 DAC → ISI 보드 → ADC 경로의 신호를 캡처하고 PL PRBS 검사기 집계값으로 BER을 평가했습니다.
-
-- **[FPGA 구현 · Vivado](projects/zcu208-pam4-dsp-portfolio/docs/validation.md#fpga-자원타이밍):** RTL 구현 결과의 자원 사용량과 타이밍 여유를 확인했습니다.
-
-- **[보드 초기화·제어 · Vitis](projects/zcu208-pam4-dsp-portfolio/docs/vitis-bringup.md#page-top):** JTAG 실행, 클록·RFDC 초기화, RX 계수 적용과 데이터 수집을 구성했습니다.
-
-- **[측정 자동화](docs/ai-assisted-dsp-workflow.md#zcu208-측정-harness):** 조건별 앱 빌드·실행과 UART 기록을 묶고, ILA 집계값을 Python으로 분석해 BER을 산출했습니다.
-
-</details>
+| 항목 | 확인한 내용 |
+|---|---|
+| [Vivado 구현](projects/zcu208-pam4-dsp-portfolio/docs/validation.md#fpga-자원타이밍) | 검출기의 LUT·FF 사용량과 FPGA 전체 설계의 타이밍 여유 |
+| [Vitis 구동](projects/zcu208-pam4-dsp-portfolio/docs/vitis-bringup.md#page-top) | JTAG 실행, 클록·RFDC 초기화, RX 계수 적용 |
+| [RFSoC 측정](projects/zcu208-pam4-dsp-portfolio/docs/validation.md#isi-보드를-통한-rfsoc-측정) | DAC → ISI 보드 → ADC 경로에서 PRBS 검사기로 BER 평가 |
+| [측정 자동화](docs/ai-assisted-dsp-workflow.md#zcu208-측정-harness) | 조건별 앱 빌드·실행, UART 기록과 ILA 집계값 분석 |
 
 <a id="pcbhfss-기반-28-nm-실리콘-칩-검증"></a>
+<a id="28-nm-칩-측정pcbhfss-분석"></a>
 
-### 28 nm 칩 측정·PCB/HFSS 분석
+**28 nm 칩 측정과 PCB·HFSS 분석**
 
-[PCB·HFSS](projects/high-speed-interface-research/docs/pcb-hfss-verification.md#page-top) · [LPDDR Eye·Shmoo](projects/high-speed-interface-research/docs/verification-figures.md#page-top) · [USB 차동 측정](projects/high-speed-interface-research/docs/pam3-differential-measurement.md#page-top) · [장비·자동화](projects/high-speed-interface-research/docs/measurement-equipment.md#page-top)
-
-<details>
-<summary>칩 측정·PCB 분석·계측 자동화 내용 보기</summary>
-
-- **[PCB·HFSS 설계·분석](projects/high-speed-interface-research/docs/pcb-hfss-verification.md#page-top):** LPDDR 측정용 PCB의 전달 특성을 분석하고, USB TX의 접지·전원 경로를 검토했습니다.
-
-- **28 nm 칩 측정:** [LPDDR TX Eye·RX Shmoo](projects/high-speed-interface-research/docs/verification-figures.md#page-top)를 측정하고, [USB 차동 PAM&#8209;3의 FFE 적용 전후 상·하단 Eye](projects/high-speed-interface-research/docs/pam3-differential-measurement.md#page-top)를 비교했습니다.
-
-- **[계측 자동화](projects/high-speed-interface-research/docs/measurement-equipment.md#page-top):** 전원·BERT·I2C를 연동해 전압·타이밍을 스윕하고, 오류 조기 종료·경계 탐색을 적용했습니다. 결과는 CSV로 기록했습니다.
-
-</details>
+| 항목 | 확인한 내용 |
+|---|---|
+| [PCB·HFSS](projects/high-speed-interface-research/docs/pcb-hfss-verification.md#page-top) | LPDDR 측정 보드의 전달 특성과 USB TX의 접지·전원 경로 |
+| [LPDDR Combo](projects/high-speed-interface-research/docs/verification-figures.md#page-top) | TX Eye와 RX Shmoo로 확인한 전압·타이밍 마진 |
+| [USB PAM&#8209;3](projects/high-speed-interface-research/docs/pam3-differential-measurement.md#page-top) | 같은 채널에서 FFE 적용 전후의 상·하단 Eye 비교 |
+| [계측 자동화](projects/high-speed-interface-research/docs/measurement-equipment.md#page-top) | 전원·BERT·I²C를 연동한 전압·타이밍 스윕과 경계 탐색 |
 
 ## 연구 성과 논문
 
 **제1저자 1편 · 공동 제1저자 4편 · 공동저자 1편** · [전체 논문 목록](docs/publications.md#page-top)
 
 <details>
-<summary>논문 6편·저자 역할·발표 상태 보기</summary>
+<summary>논문 6편과 저자 역할 보기</summary>
 
 ### DSP 기반 송수신기
 
@@ -233,8 +211,6 @@ CH#3 손실 17.3&nbsp;dB @ 10.24&nbsp;GHz · PRBS15 · scrambler on. 같은 채�
 - **IEEE TVLSI 2026 · 공동 제1저자:** [150-preset 4-tap FFE를 적용한 PAM&#8209;3 TX](https://doi.org/10.1109/TVLSI.2026.3701343)
 - **SMACD 2025 · 공동 제1저자:** [USB4 Gen4 PAM&#8209;3 TX 모델](https://doi.org/10.1109/SMACD65553.2025.11092283)
 - **SMACD 2025 · 공동 제1저자:** [PAM&#8209;3 RX 모델](https://doi.org/10.1109/SMACD65553.2025.11092233)
-
-IEEE A-SSCC 2026 두 편: 채택·발표 예정(2026-10-07 기준). [전체 논문 목록](docs/publications.md#page-top)
 
 </details>
 

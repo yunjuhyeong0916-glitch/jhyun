@@ -13,13 +13,15 @@
 
 [대표 결과](#usb-rx-ctle-result) · [CTLE 개념](../../../docs/concepts/equalization.md#term-ctle) · [인터페이스 연구 개요](../README.md#page-top) · [TX 모델링](usb-tx-modeling.md#page-top) · [논문·담당 역할](evidence.md#page-top)
 
-**담당:** CTLE 모델링·송수신 통합 검증. 바이어스·입력 공통전압과 R·C 제어를 조정해 채널 보상과 PAM-3 중간 레벨 안정성을 확인했습니다.
+## 수신기에서 CTLE가 하는 일
 
-**검증:** CTLE 모델·시뮬레이션과 RX 통합 모델의 동작 확인.
+채널을 통과하며 약해진 고주파 성분을 CTLE로 보상한 뒤 샘플러가 세 레벨을 구분합니다. RX 통합 모델에서 CTLE를 설계하고, 보상량에 따라 중간 레벨이 얼마나 안정적으로 유지되는지 확인했습니다.
+
+<a href="https://github.com/yunjuhyeong0916-glitch/jhyun/blob/main/projects/high-speed-interface-research/assets/usb_rx_ctle_integration_path.svg" title="USB RX의 CTLE·Sampler·DFE·CDR 연결 확대 보기"><img src="../assets/usb_rx_ctle_integration_path.svg" alt="USB RX의 CTLE·Sampler·DFE·CDR 연결" width="1000"></a>
 
 <a id="usb-rx-ctle-result"></a>
 
-## 대표 결과: CTLE 입력과 출력 Eye
+## CTLE 입력과 출력 Eye
 
 채널을 통과한 PAM-3 신호에 CTLE 보상을 적용하고, 같은 통합 모델에서 입력과 출력 Eye를 확인했습니다.
 
@@ -95,8 +97,6 @@ AC 테스트에서는 수신 부하를 CL=50 fF로 가정하고 다음 설정을
 ## 4. Sampler에 연결할 때 공통전압·부하 조건 재확인
 
 단품 AC 시험의 입력 common-mode 850 mV를 RX 통합 시 약 700 mV로 변경했습니다. Sampler의 동작·부하에 맞춰 동작점과 보상 설정을 조정했습니다.
-
-<a href="https://github.com/yunjuhyeong0916-glitch/jhyun/blob/main/projects/high-speed-interface-research/assets/usb_rx_ctle_integration_path.svg" title="USB RX의 CTLE·Sampler·DFE·CDR 연결 확대 보기"><img src="../assets/usb_rx_ctle_integration_path.svg" alt="USB RX의 CTLE·Sampler·DFE·CDR 연결" width="1000"></a>
 
 **통합 구조:** CDR는 샘플링 클록을 제어합니다. 전체 RX 모델에서 PLL은 실제 PLL 회로 대신 등가 모델로 가정했습니다.
 

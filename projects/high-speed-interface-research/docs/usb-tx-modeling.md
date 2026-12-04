@@ -13,15 +13,19 @@
 
 [대표 결과](#usb-tx-ffe-result) · [PAM-3 신호 이해하기](../../../docs/concepts/pam-signaling.md#term-pam3) · [인터페이스 연구 개요](../README.md#page-top) · [RX CTLE 모델링](usb-rx-ctle-modeling.md#page-top) · [측정 그림](verification-figures.md#page-top) · [논문·담당 역할](evidence.md#page-top)
 
-**담당:** TX 논리 RTL·XMODEL 모델링·통합, Serializer 검증, 합성·P&R 후 전기 계층 연결. **검증:** 모델·시뮬레이션.
+## TX 데이터 경로
+
+11B7S 인코더 16개가 입력 176 bit를 PAM-3 심볼 112개로 변환합니다. 인코더와 스크램블러 RTL을 설계하고, 합성·배치배선 후에도 드라이버까지 심볼 순서가 유지되는지 검증했습니다.
+
+<a href="https://github.com/yunjuhyeong0916-glitch/jhyun/blob/main/projects/high-speed-interface-research/assets/usb_tx_logic_model_path.svg" title="USB TX의 인코더·스크램블러·MSB/LSB 데이터 경로 확대 보기"><img src="../assets/usb_tx_logic_model_path.svg" alt="USB TX의 인코더·스크램블러·MSB/LSB 데이터 경로" width="1000"></a>
 
 <a id="usb-tx-ffe-result"></a>
 
-## 대표 결과: 채널을 포함한 TX 모델의 FFE 비교
+## 같은 채널에서 FFE 설정 비교
 
 **평가 경로:** MSB·LSB 직렬화 → 4-tap FFE 드라이버 → 채널 → Eye 관측.
 
-채널 보상은 같은 모델·채널에서 계수를 바꾸어 확인했습니다. 아래 두 그림은 25.6 GBaud, 1 UI=39.0625 ps, VDD=1 V, tail-current 설정 5 mA의 모델 결과입니다. 사용한 채널의 손실 곡선은 **12.8 GHz에서 9.89 dB**를 표시합니다.
+채널 손실은 **12.8 GHz에서 9.89 dB**입니다. 25.6 GBaud(1 UI = 39.0625 ps), VDD 1 V, tail current 5 mA 조건에서 FFE 계수만 바꿨습니다.
 
 <table>
 <thead><tr><th align="center" width="50%">FFE OFF · Preset 0</th><th align="center" width="50%">FFE ON · Preset 7</th></tr></thead>
@@ -43,13 +47,11 @@
 
 **조건:** 채널 포함 XMODEL 시뮬레이션, 이상적 전류원·수동 FFE 계수.
 
-같은 채널에서 계수를 바꾸어 출력 Eye를 비교했습니다. [FFE의 보상 원리](../../../docs/concepts/equalization.md#term-ffe) · [Eye 읽는 방법](../../../docs/concepts/measurements.md#term-eye)
+[FFE의 보상 원리](../../../docs/concepts/equalization.md#term-ffe) · [Eye 읽는 방법](../../../docs/concepts/measurements.md#term-eye)
 
 ## 1. 인코더와 드라이버 사이의 데이터 형식 정의
 
 11B7S 인코더는 11-bit 입력을 7개의 PAM-3 심볼로 바꿉니다. 이 구현에서는 심볼 하나를 2-bit 코드로 표현하므로, 인코더 한 개의 출력은 14 bit입니다. 16개 인코더의 224-bit 출력은 112개 심볼에 해당하며, 스크램블링 이후 MSB·LSB를 각각 112 bit로 분리해 전기 계층에 전달합니다. **모델 내부 표현: 112심볼 × 2 bit = 224 bit.**
-
-<a href="https://github.com/yunjuhyeong0916-glitch/jhyun/blob/main/projects/high-speed-interface-research/assets/usb_tx_logic_model_path.svg" title="USB TX의 인코더·스크램블러·MSB/LSB 데이터 경로 확대 보기"><img src="../assets/usb_tx_logic_model_path.svg" alt="USB TX의 인코더·스크램블러·MSB/LSB 데이터 경로" width="1000"></a>
 
 인코더 출력 순서·Scrambler 심볼 코드·드라이버 비트 순서를 각 모델의 코드 매핑에 맞췄습니다. [논리 구현 블록](usb4-pam3.md#논리-경로를-제작-tx에-연결)
 

@@ -6,11 +6,17 @@
 
 [Home](https://github.com/yunjuhyeong0916-glitch/jhyun/blob/main/README.en.md#page-top) · [Project](usb4-pam3.en.md#page-top) · [Detailed notes (Korean)](usb-tx-modeling.md#page-top)
 
-The TX model needs the encoder, scrambler, serializers and driver to agree on symbol codes and bit order. I implemented TX logic RTL/XMODEL integration, checked serializer stages and compared logic outputs after synthesis/P&R and electrical-layer integration.
+## TX signal path
+
+Sixteen 11B7S encoders map 176 bits to 112 PAM-3 symbols. Each symbol uses two bits internally. The serializer must keep the two 112-bit streams in the same symbol order all the way to the driver.
+
+<img src="../assets/usb_tx_model_electrical_architecture.png" width="715" alt="Parallel MSB and LSB streams pass through serializers and aligners to the four-tap PAM-3 driver">
+
+I implemented the encoder and scrambler RTL, integrated the logic with the XMODEL electrical path and checked the serializer outputs against independently calculated symbol codes.
 
 <a id="usb-tx-ffe-result"></a>
 
-## Channel-included FFE comparison
+## FFE comparison through the same channel
 
 <table>
 <thead><tr><th align="center" width="50%">FFE OFF · Preset 0</th><th align="center" width="50%">FFE ON · Preset 7</th></tr></thead>
@@ -34,7 +40,7 @@ Order: `C[-2], C[-1], C[0], C[1]`.
 
 ## Verification approach
 
-Sixteen 11B7S encoders map 176 input bits to 112 PAM-3 symbols represented on a 224-bit bus. I independently calculated encoder/scrambler expectations and tracked MSB/LSB ordering through serialization. RTL, P&R netlist and electrical-layer outputs were compared using VCS and POSIM.
+I traced the MSB and LSB streams in VCS and POSIM to check that the symbol order matched across the RTL, the placed-and-routed netlist and the electrical model.
 
 [SMACD TX model paper](https://doi.org/10.1109/SMACD65553.2025.11092283) · [TX silicon measurements](pam3-differential-measurement.en.md#page-top) · [RX CTLE](usb-rx-ctle-modeling.en.md#page-top)
 

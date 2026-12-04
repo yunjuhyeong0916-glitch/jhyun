@@ -1,108 +1,98 @@
 <a id="page-top"></a>
 
-<p align="right">
-<a href="profile.en.md#page-top" title="View this research CV in English"><img src="../assets/readme/nav-en.svg" alt="English" width="96" height="30"></a>
-</p>
+# <a href="profile.en.md#page-top"><img align="right" src="../assets/readme/nav-en.svg" width="86" alt="English"></a>윤주형 <sub>연구 이력</sub>
 
-# 윤주형 | 연구 이력
+**광운대학교 전자통신공학과** · 석사과정<br>
+[wngud1074@kw.ac.kr](mailto:wngud1074@kw.ac.kr) · [홈](https://github.com/yunjuhyeong0916-glitch/jhyun#page-top) · [용어 안내](glossary.md#page-top)
 
-**이메일:** [wngud1074@kw.ac.kr](mailto:wngud1074@kw.ac.kr)
+[JEDEC LPDDR](concepts/interfaces.md#term-lpddr)와 [USB4 Gen4](concepts/interfaces.md#term-usb4) 규격을 바탕으로 고속 인터페이스를 연구합니다. 초고속 통신용 [DSP](concepts/hardware-workflow.md#term-dsp) 송수신기는 검출기 설계부터 FPGA 보드 검증까지 맡았습니다.
 
-<p>
-  <a href="https://github.com/yunjuhyeong0916-glitch/jhyun#page-top" title="포트폴리오 홈으로 돌아가기"><img src="../assets/readme/nav-home.svg" alt="포트폴리오 홈으로 돌아가기" width="70" height="30"></a>
-  <a href="glossary.md#page-top"><img src="../assets/readme/nav-terms.svg" alt="용어 안내" width="102" height="30"></a>
-</p>
-
-[JEDEC LPDDR](concepts/interfaces.md#term-lpddr)·[USB4 Gen4](concepts/interfaces.md#term-usb4) 기반의 인터페이스 회로와 초고속 통신을 위한 [DSP](concepts/hardware-workflow.md#term-dsp) 기반 송수신기를 설계·검증합니다.
+[학력](#학력) · [수상](#수상-내역) · [참여 연구과제](#참여-프로젝트) · [논문 6편](#주요-논문)
 
 ## 학력
 
-- **광운대학교 전자통신공학과**<br> 석사과정 · 2024.09–현재<br> 2026.08 수료 · **2027.02 졸업 예정**<br> **평점 4.35/4.50**
-- **광운대학교 전자융합공학과**<br> **2022.03 편입 · 2024.08 학사 졸업**<br> **평점 3.60/4.50**
-- **백석대학교 ICT학부**<br> 정보보호학전공 · 2017.03 입학<br> 광운대학교 편입 전 학력
+**광운대학교 전자통신공학과** · 석사과정 · **평점 4.35/4.50**<br>
+2024.09 입학 · 2026.08 수료 · 2027.02&nbsp;졸&#8288;업&nbsp;예&#8288;정
+
+**광운대학교 전자융합공학과** · 학사 · **평점 3.60/4.50**<br>
+2022.03 편입 · 2024.08 졸업
+
+**백석대학교 ICT학부** · 정보보호학전공<br>
+2017.03 입학 · 이후 광운대학교 편입
 
 ## 수상 내역
 
-<a href="https://github.com/yunjuhyeong0916-glitch/jhyun/blob/main/assets/profile/award-2024-circuit-design-bronze.png" title="상장 확대 보기"><img align="right" src="../assets/profile/award-2024-circuit-design-bronze.png" alt="2024 한국 대학생 반도체 회로설계 경진대회 동상 상장" width="25%"></a>
+<a href="https://github.com/yunjuhyeong0916-glitch/jhyun/blob/main/assets/profile/award-2024-circuit-design-bronze.png" title="상장 확대 보기"><img align="right" src="../assets/profile/award-2024-circuit-design-bronze.png" alt="2024 한국 대학생 반도체 회로설계 경진대회 동상 상장" width="18%"></a>
 
-**2024 한국 대학생 반도체 회로설계 경진대회**<br> **동상 · 팀 수상**
+**2024 한국 대학생 반도체 회로설계 경진대회 동상** · 팀 수상<br>
+사단법인 반도체공학회 · 2024.12.11
 
-2024.12.11 · 사단법인 반도체공학회
+팀에서 설계한 28&nbsp;nm CMOS 저전압·저전력 NRZ 송수신기 중 **[송신부(TX)](concepts/interfaces.md#term-phy) 회로 설계와 검증**을 맡았습니다.
 
-28 nm CMOS 기반 저전압·저전력 NRZ 송수신기 설계로 수상했습니다. **[TX](concepts/interfaces.md#term-phy) 회로 설계·검증**을 담당했습니다. [관련 TX 설계·검증](../projects/high-speed-interface-research/docs/lpddr-tx-circuit-verification.md#page-top)
-
-[상장 확대 보기](https://github.com/yunjuhyeong0916-glitch/jhyun/blob/main/assets/profile/award-2024-circuit-design-bronze.png)<br clear="all">
+[TX 설계·검증 결과](../projects/high-speed-interface-research/docs/lpddr-tx-circuit-verification.md#page-top) · [상장 확대 보기](https://github.com/yunjuhyeong0916-glitch/jhyun/blob/main/assets/profile/award-2024-circuit-design-bronze.png)<br clear="all">
 
 <a id="참여-프로젝트"></a>
 
 ## 참여 연구과제
 
-### 01 · DSP 기반 송수신기 연구
+### DSP 기반 송수신기 연구
 
-#### 200+Gbps급 차세대 초고속 인터페이스 반도체 설계 기술
+**[200+Gbps급 차세대 초고속 인터페이스 반도체 설계 기술](../projects/zcu208-pam4-dsp-portfolio/README.md#page-top)**<br>
+참여기간 · 2026.04.01–2026.12.31 · 학생연구원 · 진행 중<br>
+<sub>연구비 주관 · 성균관대학교 산학협력단</sub>
 
-> **참여기간:** 2026.04.01–2026.12.31 **(진&#8288;행&nbsp;중)**<br> **참여 형태:** 학생연구원<br> **연구비 주관:** 성균관대학교 산학협력단
-
-**담당:** [PAM4](concepts/pam-signaling.md#term-pam4) 송수신 필터와 [MLSD](concepts/mlsd.md#page-top "연속된 수신 신호를 함께 비교해 데이터열을 찾는 기법") 검출기의 [RTL](concepts/hardware-workflow.md#term-rtl) 설계, [RFSoC](concepts/hardware-workflow.md#term-fpga-rfsoc) 통합·보드 검증. [DSP 기반 송수신기 연구](../projects/zcu208-pam4-dsp-portfolio/README.md#page-top)
-
-RTL·테스트벤치 작성과 반복 검증·측정 자동화 코드 구성에 [AI·MATLAB MCP](ai-assisted-dsp-workflow.md#page-top)를 활용합니다.
+[PAM4](concepts/pam-signaling.md#term-pam4) 송수신 필터와 [MLSD](concepts/mlsd.md#page-top) 검출기를 [RTL](concepts/hardware-workflow.md#term-rtl)로 설계하고, [RFSoC](concepts/hardware-workflow.md#term-fpga-rfsoc)에 통합해 8&nbsp;Gb/s로 동작을 검증했습니다. RTL과 테스트벤치 작성, 반복 검증과 측정 자동화에 [AI와 MATLAB MCP](ai-assisted-dsp-workflow.md#page-top)를 활용했습니다.
 
 ---
 
-### 02 · LPDDR 인터페이스 연구
+### LPDDR 인터페이스 연구
 
-#### Memory Interface Architecture 탐구 및 검증
+**[Memory Interface Architecture 탐구 및 검증](../projects/high-speed-interface-research/docs/lpddr-combo.md#page-top)**<br>
+참여기간 · 2025.01.01–2026.12.31 · 진행 중
 
-> **참여기간:** 2025.01.01–2026.12.31 **(진&#8288;행&nbsp;중)**
+DQ TX 회로 설계·검증과 Verilog 모델링을 맡았습니다. 칩 측정용 PCB를 설계하고 HFSS로 신호 전달 특성을 분석했습니다.
 
-**담당:** DQ TX 회로 설계·검증과 TX Verilog 모델링, 측정용 PCB 설계·HFSS 분석. [LPDDR Combo 설계·검증](../projects/high-speed-interface-research/docs/lpddr-combo.md#page-top)
+**[차세대 LPDDR 5/6급 메모리 인터페이스 IP 기술 개발](../projects/high-speed-interface-research/docs/lpddr-tx-circuit-verification.md#page-top)**<br>
+참여기간 · 2023.09.04–2024.08.30 · 학부 인턴<br>
+<sub>발주처 · 한국산업기술평가관리원</sub>
 
-#### 차세대 LPDDR 5/6급 메모리 인터페이스 IP 기술 개발
-
-> **참여기간:** 2023.09.04–2024.08.30<br> **참여 형태:** 학부 인턴<br> **발주처:** 한국산업기술평가관리원
-
-**담당:** 15.6-Gb/s 저전압 TX 회로 설계, Schematic·Post-Layout 검증. [LPDDR TX 회로 설계·검증](../projects/high-speed-interface-research/docs/lpddr-tx-circuit-verification.md#page-top)
-
----
-
-### 03 · USB 인터페이스 연구
-
-#### Near-display processing (NDP) 기반의 테라급 라이트 필드 디스플레이 시스템 개발
-
-> **참여기간:** 2024.04.01–2026.12.31 **(진&#8288;행&nbsp;중)**<br> **참여 형태:** 학생연구원<br> **연구비 지원:** 한국연구재단 · **연구비 주관:** 한양대학교
-
-**담당:** USB4 Gen4 TX RTL·RX CTLE 모델링과 송수신 통합 검증, TX 칩의 차동 PAM&#8209;3 측정 참여. [USB4 설계·검증](../projects/high-speed-interface-research/docs/usb4-pam3.md#page-top)
+15.6&nbsp;Gb/s 저전압 TX 회로를 설계하고 레이아웃 전후의 시뮬레이션 결과를 비교해 동작을 검증했습니다.
 
 ---
+
+### USB 인터페이스 연구
+
+**[Near-display processing (NDP) 기반의 테라급 라이트 필드 디스플레이 시스템 개발](../projects/high-speed-interface-research/docs/usb4-pam3.md#page-top)**<br>
+참여기간 · 2024.04.01–2026.12.31 · 학생연구원 · 진행 중<br>
+<sub>연구비 지원 · 한국연구재단 &nbsp; / &nbsp; 연구비 주관 · 한양대학교</sub>
+
+USB4 Gen4 TX RTL을 설계하고 RX CTLE를 모델링해 송수신 경로를 통합 검증했습니다. TX 칩의 차동 PAM&#8209;3 신호 측정에도 참여했습니다.
 
 ## 주요 논문
 
-### DSP 기반 송수신기
+**제1저자 1편 · 공동 제1저자 4편 · 공동저자 1편** &nbsp; [전체 논문 목록](publications.md#page-top)
 
-- **IEEE A-SSCC 2026 · 제1저자 · 채택:** [DS-SBM 기반 RFSoC PAM4 송수신기](https://epapers2.org/asscc2026/ESR/paper_details.php?paper_id=1351)
+**DSP 기반 송수신기**
 
-### LPDDR 인터페이스
+- [DS-SBM 기반 RFSoC PAM4 송수신기](https://epapers2.org/asscc2026/ESR/paper_details.php?paper_id=1351) · IEEE A-SSCC 2026 · **제1저자** · 채택
 
-- **IEEE A-SSCC 2026 · 공동저자 · 채택:** [LPDDR4X/5/5X Combo PHY](https://epapers2.org/asscc2026/ESR/paper_details.php?paper_id=1141)
-- **ICEIC 2025 · 공동 제1저자:** [15.6-Gb/s 저전압 NRZ TX](https://doi.org/10.1109/ICEIC64972.2025.10879746)
+**LPDDR 인터페이스**
 
-### USB 인터페이스
+- [LPDDR4X/5/5X Combo PHY](https://epapers2.org/asscc2026/ESR/paper_details.php?paper_id=1141) · IEEE A-SSCC 2026 · 공동저자 · 채택
+- [15.6 Gb/s 저전압 NRZ TX](https://doi.org/10.1109/ICEIC64972.2025.10879746) · ICEIC 2025 · 공동 제1저자
 
-- **IEEE TVLSI 2026 · 공동 제1저자:** [150-preset 4-tap FFE를 적용한 PAM&#8209;3 TX](https://doi.org/10.1109/TVLSI.2026.3701343)
-- **SMACD 2025 · 공동 제1저자:** [USB4 Gen4 PAM&#8209;3 TX 모델](https://doi.org/10.1109/SMACD65553.2025.11092283)
-- **SMACD 2025 · 공동 제1저자:** [PAM&#8209;3 RX 모델](https://doi.org/10.1109/SMACD65553.2025.11092233)
+**USB 인터페이스**
 
-[논문 제목·검증 범위 전체 보기](publications.md#page-top)
+- [150-preset 4-tap FFE를 적용한 PAM&#8209;3 TX](https://doi.org/10.1109/TVLSI.2026.3701343) · IEEE TVLSI 2026 · 공동 제1저자
+- [USB4 Gen4 PAM&#8209;3 TX 모델](https://doi.org/10.1109/SMACD65553.2025.11092283) · SMACD 2025 · 공동 제1저자
+- [PAM&#8209;3 RX 모델](https://doi.org/10.1109/SMACD65553.2025.11092233) · SMACD 2025 · 공동 제1저자
 
 ## 진행 중인 논문·특허
 
-- [석사 학위논문 · DS-SBM 설계·RFSoC 검증](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/projects/pam4-mlsd-thesis/README.md#page-top) **(원고 마무리 중)**
-- [Journal · DP-SMM 설계·검증](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/projects/dp-smm-journal/README.md#page-top) **(진&#8288;행&nbsp;중)**
-- [DP-SMM 특허 출원 준비](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/docs/publications.md#page-top)
+- [석사 학위논문 · DS-SBM 설계와 RFSoC 검증](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/projects/pam4-mlsd-thesis/README.md#page-top) · 원고 마무리 중
+- [학술지 논문 · DP-SMM 설계와 검증](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/projects/dp-smm-journal/README.md#page-top) · 준비 중
+- [DP-SMM 특허](https://github.com/yunjuhyeong0916-glitch/pam4-mlsd-research/blob/main/docs/publications.md#page-top) · 출원 준비 중
 
 ---
 
-<p>
-  <a href="https://github.com/yunjuhyeong0916-glitch/jhyun#page-top" title="포트폴리오 홈으로 돌아가기"><img src="../assets/readme/nav-home.svg" alt="포트폴리오 홈으로 돌아가기" width="70" height="30"></a>
-  <a href="#page-top" title="페이지 맨 위로 이동"><img src="../assets/readme/nav-top.svg" alt="페이지 맨 위로 이동" width="100" height="30"></a>
-</p>
+[← 포트폴리오](https://github.com/yunjuhyeong0916-glitch/jhyun#page-top) · [맨 위로 ↑](#page-top)
